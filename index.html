@@ -64,6 +64,15 @@ nav a:hover{text-decoration:underline}
 .bar b{display:block;height:100%;border-radius:5px}
 .phase p{font-size:14px;color:#d5dbe2;margin:10px 0 0}
 .phase hr{border:0;border-top:1px solid #3a3f46;margin:20px 0 4px}
+.sys{width:100%;height:auto;display:block;margin-top:6px}
+.flow{stroke-dasharray:2 10;animation:fl 1s linear infinite}
+.both{animation-duration:2s;animation-direction:alternate}
+@keyframes fl{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.how{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:h}
+.how li{counter-increment:h;font-size:13px;color:#b5bcc5;line-height:1.35;border-top:2px solid #4a6f96;padding-top:8px}
+.how b{display:block;color:#fff;font:700 17px "Barlow Semi Condensed",sans-serif}
+.how b::before{content:counter(h) ". ";color:#9dbbdc}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:30px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 .card p{color:var(--mute);margin:0;font-size:15.5px}
@@ -142,7 +151,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
   <div>
    <div class="kick">Het volle rendement uit je installatie</div>
    <h1>Meterkast, batterij, laadpaal en zonnepanelen als één systeem</h1>
-   <p class="lead" style="color:var(--ink);font-size:19px;font-weight:500">Wij meten, adviseren en stellen alles in, van meterkast tot thuisbatterij, laadpaal en zonnepanelen. Onze eigen vakbedrijven installeren, wij houden de regie.</p>
+   <p class="lead" style="color:var(--ink);font-size:19px;font-weight:500">Wij meten, adviseren en stellen alles in, van meterkast tot thuisbatterij, laadpaal en zonnepanelen, zodat alles samenwerkt als één systeem.</p>
    <p class="lead">Heb je alles al, maar werkt het niet optimaal? Dan controleren we je hele installatie en stellen we alles opnieuw goed af.</p>
    <div class="cta">
     <a class="btn" href="#voorcheck">Start gratis voorcheck</a>
@@ -150,16 +159,36 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    </div>
    <ul class="ticks"><li>Elektrotechnisch specialist</li><li>Eén aanspreekpunt van check tot oplevering</li><li>Rapport dat je mag houden</li><li>Alles uit één hand</li></ul>
   </div>
-  <div class="phase" role="img" aria-label="Voorbeeld van fasebelasting voor en na: eerst staat bijna alles op fase 1, daarna is de belasting gelijk verdeeld over drie fases">
-   <h3>Is je faseverdeling wel goed?</h3>
-   <div class="sm">Illustratief voorbeeld</div>
-   <div class="lbl">Voor</div>
-   <div id="voor"></div>
-   <p>Laadpaal, warmtepomp en batterij op één fase. De auto laadt traag, de groep slaat af.</p>
-   <hr>
-   <div class="lbl" style="color:#9dbbdc">Na</div>
-   <div id="na"></div>
-   <p>Belasting verdeeld en gestuurd met een goed ingestelde loadbalancer. Sneller laden, binnen je huidige aansluiting.</p>
+  <div class="phase">
+   <h3>Zo werkt Denzi Energy</h3>
+   <div class="sm">Alles achter de meter, slim op elkaar afgestemd</div>
+   <svg class="sys" viewBox="0 0 520 445" role="img" aria-label="Schema met het energiemanagementsysteem (EMS) als spil in het midden. Daaromheen de meterkast, zonnepanelen, het stroomnet, een thuisbatterij en een bidirectionele laadpaal met auto, allemaal verbonden met het EMS.">
+    <polygon points="260,62 80,150 110,360 400,360 440,150" fill="none" stroke="#3a3f46" stroke-width="1.5" stroke-dasharray="3 6"/>
+    <g stroke="#4a6f96" stroke-width="2.5" stroke-linecap="round"><path d="M260 235 L260 62"/><path d="M260 235 L80 150"/><path d="M260 235 L440 150"/><path d="M260 235 L110 360"/><path d="M260 235 L400 360"/></g>
+    <g fill="#272a2f" stroke="#3a3f46" stroke-width="1.5"><circle cx="260" cy="62" r="36"/><circle cx="80" cy="150" r="36"/><circle cx="440" cy="150" r="36"/><circle cx="110" cy="360" r="36"/><circle cx="400" cy="360" r="42"/></g>
+    <circle cx="260" cy="235" r="72" fill="#4a6f96" opacity=".18"/>
+    <circle cx="260" cy="235" r="54" fill="#4a6f96"/>
+    <text x="260" y="238" text-anchor="middle" fill="#fff" font-family="Barlow Semi Condensed,Inter,sans-serif" font-weight="700" font-size="32">EMS</text>
+    <text x="260" y="259" text-anchor="middle" fill="#dfe7f0" font-family="Inter,sans-serif" font-size="12.5">slimme sturing</text>
+    <rect x="245" y="42" width="30" height="40" rx="4" fill="#e6edf4"/>
+    <g fill="#4a6f96"><rect x="250" y="48" width="4" height="10" rx="1"/><rect x="258" y="48" width="4" height="10" rx="1"/><rect x="266" y="48" width="4" height="10" rx="1"/><rect x="250" y="64" width="4" height="10" rx="1"/><rect x="258" y="64" width="4" height="10" rx="1"/><rect x="266" y="64" width="4" height="10" rx="1"/></g>
+    <circle cx="101" cy="130" r="6" fill="#e8c76a"/>
+    <polygon points="58,166 69,138 103,138 92,166" fill="#5b82ab" stroke="#c9d8e8" stroke-width="1.5"/>
+    <path d="M64 152h34M86 138l-11 28" stroke="#c9d8e8" stroke-width="1.2"/>
+    <path d="M430 172 L440 128 L450 172 M433 158 H447 M436 144 H444 M426 136 H454" stroke="#e6edf4" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="100" y="342" width="20" height="38" rx="4" fill="#e6edf4"/><rect x="105" y="338" width="10" height="5" rx="1.5" fill="#e6edf4"/>
+    <g fill="#4a6f96"><rect x="104" y="368" width="12" height="7" rx="1"/><rect x="104" y="359" width="12" height="7" rx="1"/><rect x="104" y="350" width="12" height="7" rx="1"/></g>
+    <rect x="417" y="336" width="10" height="42" rx="3" fill="#e6edf4"/><rect x="419" y="341" width="6" height="8" rx="1" fill="#4a6f96"/>
+    <path d="M422 356 q0 14 -10 14" stroke="#e6edf4" stroke-width="1.5" fill="none"/>
+    <path d="M366 378 v-7 q0-5 5-6 l6-1 l8-9 q3-3 8-3 h12 q5 0 8 4 l6 8 l5 1 q4 1 4 6 v7 z" fill="#7d9fc4"/>
+    <path d="M382 362 l6-7 q2-2 5-2 h6 v9 z M402 353 h3 q3 0 5 3 l4 6 h-12 z" fill="#1d1f22" opacity=".55"/>
+    <g fill="#1d1f22" stroke="#e6edf4" stroke-width="1.5"><circle cx="378" cy="378" r="5"/><circle cx="403" cy="378" r="5"/></g>
+    <g fill="#d5dbe2" font-family="Inter,sans-serif" font-size="14" font-weight="500" text-anchor="middle">
+     <text x="304" y="67" text-anchor="start">Meterkast</text><text x="80" y="206">Zonnepanelen</text><text x="440" y="206">Stroomnet</text><text x="110" y="416">Thuisbatterij</text><text x="400" y="422">Laadpaal</text>
+     <text x="400" y="440" fill="#9dbbdc" font-size="12.5">ook bidirectioneel</text>
+    </g>
+   </svg>
+   <ol class="how"><li><b>Meten</b>Wat heb je en wat kan het?</li><li><b>Instellen</b>Voor het maximale rendement</li><li><b>Bijsturen</b>Naar jouw wensen</li></ol>
   </div>
  </div>
 </section>
@@ -265,9 +294,6 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 
 <script>
 {
-const bars=(id,v,c)=>{document.getElementById(id).innerHTML=v.map((x,i)=>`<div class="bar">L${i+1}<span><b style="width:${x}%;background:${c[i]}"></b></span></div>`).join('')};
-bars('voor',[92,22,18],['#d9653b','#8a9099','#8a9099']);
-bars('na',[48,46,47],['#7d9fc4','#7d9fc4','#7d9fc4']);
 const card=([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`;
 document.getElementById('pains').innerHTML=[
  ['Meterkast vol of verouderd','Geen ruimte voor een thuisbatterij, laadpaal of warmtepomp. Wij regelen de aanpassing of een volledig nieuwe meterkast.'],
@@ -284,14 +310,14 @@ document.getElementById('checks').innerHTML=['Meterkast en groepen','Faseverdeli
 document.getElementById('svc').innerHTML=[
  ['Energiecheck','Een meting aan huis van je meterkast, fases, aansluiting en apparaten, met een rapport dat je mag houden.'],
  ['Advies en ontwerp','Welke batterij, laadpaal en meterkast passen bij jouw huis en verbruik? Wij ontwerpen het systeem als geheel.'],
- ['EMS-configuratie','We stellen het energiemanagementsysteem in dat batterij, laadpaal en warmtepomp stuurt op zonnestroom en energieprijzen.'],
+ ['EMS-configuratie','We stellen het energiemanagementsysteem in dat batterij, laadpaal en warmtepomp stuurt op zonnestroom en energieprijzen, ook bij bidirectioneel laden.'],
  ['Faseverdeling en loadbalancing','We verdelen de belasting over de fases en stellen de loadbalancer in, zodat je auto sneller laadt.'],
  ['Controle en optimalisatie','Heb je al panelen, een batterij of laadpaal, maar haal je er niet uit wat je verwacht? We controleren alles en stellen het opnieuw goed af.'],
  ['Service en monitoring','We houden je systeem in de gaten en sturen bij als prijzen, apparaten of je verbruik veranderen.']
 ].map(card).join('');
 const ext=([t,w,d,u,l])=>`<div class="card"><div class="kick" style="margin:0 0 4px">${w}</div><h3>${t}</h3><p>${d}</p>${u?`<p style="margin-top:10px"><a href="${u}" style="color:var(--blue);font-weight:600">${l}</a></p>`:''}</div>`;
 document.getElementById('inst').innerHTML=[
- ['LaadLab','Laadpaal en thuisbatterij','Installatie van je laadpaal en thuisbatterij, aangesloten volgens ons ontwerp.','https://laadlab.com','laadlab.com'],
+ ['LaadLab','Laadpaal en thuisbatterij','Installatie van je laadpaal, ook bidirectioneel, en je thuisbatterij, aangesloten volgens ons ontwerp.','https://laadlab.com','laadlab.com'],
  ['Elektricien Hofmans','Meterkast','Je meterkast aanpassen, uitbreiden of volledig vervangen, inclusief upgrade naar 3-fase.','https://elektricien-hofmans.com','elektricien-hofmans.com'],
  ['Vaste partner','Zonnepanelen','Een vaste partner legt de panelen. Wij koppelen ze aan je batterij en EMS.','','']
 ].map(ext).join('');
