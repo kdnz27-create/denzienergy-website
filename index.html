@@ -114,6 +114,11 @@ form h2{font-size:32px;margin:0}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
 input,textarea{font:16px Inter,system-ui,sans-serif;padding:11px 13px;min-height:46px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 input[type=file]{padding:9px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs:empty{display:none}
+.thumbs div{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:#1d1f22cc;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.thumbs small{align-self:center;font-size:14px;color:var(--mute)}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:500;font-size:15px;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -251,21 +256,27 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    <p class="lead">We werken in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere. Twijfel je of je in ons gebied woont? Stuur gewoon je voorcheck in.</p>
    <ul class="areas"><li>Amsterdam</li><li>Haarlem</li><li>Almere</li><li>Utrecht</li><li>Den Haag</li><li>Rotterdam</li><li>Breda</li><li>Eindhoven</li></ul>
   </div>
-  <form id="voorcheck" novalidate>
+  <form id="voorcheck" action="https://formsubmit.co/info@denzienergy.com" method="POST" enctype="multipart/form-data" novalidate>
+   <input type="hidden" name="_subject" value="Nieuwe voorcheck via denzienergy.com">
+   <input type="hidden" name="_next" id="next" value="https://denzienergy.com/bedankt.html">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+   <input type="hidden" name="Heb al" id="hebal">
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
    <h2>Gratis voorcheck aanvragen</h2>
    <p class="small">Binnen 3 werkdagen hoor je van ons of een meting aan huis zinvol is.</p>
    <div class="row">
-    <label for="naam">Naam<input id="naam" name="naam" autocomplete="name" required></label>
-    <label for="pc">Postcode<input id="pc" name="pc" autocomplete="postal-code" placeholder="1234 AB"></label>
-    <label for="mail">E-mail<input id="mail" name="mail" type="email" autocomplete="email" required></label>
+    <label for="naam">Naam<input id="naam" name="Naam" autocomplete="name" required></label>
+    <label for="pc">Postcode<input id="pc" name="Postcode" autocomplete="postal-code" placeholder="1234 AB"></label>
+    <label for="mail">E-mail<input id="mail" name="email" type="email" autocomplete="email" required></label>
    </div>
-   <label for="tel" style="max-width:260px">Telefoon<input id="tel" name="tel" type="tel" autocomplete="tel"></label>
+   <label for="tel" style="max-width:260px">Telefoon<input id="tel" name="Telefoon" type="tel" autocomplete="tel"></label>
    <fieldset>
     <legend>Wat heb je al?</legend>
     <div class="chips" id="have"></div>
    </fieldset>
-   <label for="foto">Foto's van je meterkast (open en dicht)<input id="foto" name="foto" type="file" accept="image/*" multiple></label>
-   <label for="msg">Wat wil je oplossen?<textarea id="msg" name="msg" rows="4" placeholder="Bijvoorbeeld: mijn auto laadt traag en de groep slaat af"></textarea></label>
+   <div><label for="foto">Foto's van je meterkast, open en dicht (je kunt er meerdere kiezen, tot 10)<input id="foto" type="file" accept="image/*" multiple></label><div class="thumbs" id="thumbs"></div></div>
+   <label for="msg">Wat wil je oplossen?<textarea id="msg" name="Toelichting" rows="4" placeholder="Bijvoorbeeld: mijn auto laadt traag en de groep slaat af"></textarea></label>
    <button class="btn" type="submit" style="justify-self:start">Verstuur voorcheck</button>
    <div id="ok" role="status"></div>
    <p class="small">We gebruiken je gegevens en foto's alleen om je aanvraag te beoordelen.</p>
@@ -328,12 +339,30 @@ document.getElementById('why').innerHTML=[
  ['Na de installatie blijven we','Met een serviceabonnement houden we je instellingen in de gaten en sturen we bij waar nodig.']
 ].map(([t,d])=>`<div class="item"><h3>${t}</h3><p>${d}</p></div>`).join('');
 document.getElementById('have').innerHTML=['Zonnepanelen','Thuisbatterij','Laadpaal','Warmtepomp','Elektrische auto'].map((o,i)=>`<label for="h${i}"><input type="checkbox" id="h${i}" value="${o}">${o}</label>`).join('');
-const f=document.getElementById('voorcheck'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{
+const f=document.getElementById('voorcheck'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]'),inp=document.getElementById('foto'),th=document.getElementById('thumbs');
+if(location.protocol.startsWith('http')&&!/claude|localhost|127\./.test(location.hostname))document.getElementById('next').value=location.origin+'/bedankt.html';
+const shrink=x=>new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/.test(x.type)||x.size<250e3)return res(x);const u=URL.createObjectURL(x),im=new Image();
+ im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.72)};
+ im.onerror=()=>{URL.revokeObjectURL(u);res(x)};im.src=u});
+let list=[];
+const draw=()=>{th.innerHTML='';list.forEach((x,i)=>{const d=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');
+  im.src=URL.createObjectURL(x);im.alt='';b.type='button';b.textContent='×';b.setAttribute('aria-label','Foto '+(i+1)+' verwijderen');
+  b.onclick=()=>{list.splice(i,1);draw()};d.append(im,b);th.append(d)});
+ if(list.length){const n=document.createElement('small');n.textContent=list.length+(list.length>1?' foto\'s':' foto')+' gekozen (max. 10). Tik nogmaals op het veld om er meer toe te voegen.';th.append(n)}};
+inp.addEventListener('change',()=>{[...inp.files].forEach(x=>x.ready=shrink(x));list=list.concat([...inp.files]).slice(0,10);inp.value='';draw()});
+f.addEventListener('submit',async e=>{
  e.preventDefault();ok.style.display='block';
- if(!f.naam.value.trim()||!/^\S+@\S+\.\S+$/.test(f.mail.value.trim())){ok.textContent='Vul je naam en een geldig e-mailadres in.';return}
- ok.innerHTML='We zijn binnenkort online en het formulier werkt nog niet. Mail je vraag en foto\'s gerust naar <a href="mailto:info@denzienergy.com" style="color:#fff">info@denzienergy.com</a>.';
+ if(!f.Naam.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){ok.textContent='Vul je naam en een geldig e-mailadres in.';return}
+ document.getElementById('hebal').value=[...f.querySelectorAll('#have input:checked')].map(x=>x.value).join(', ');
+ btn.disabled=true;ok.textContent='Bezig met versturen...';
+ const files=await Promise.all(list.map(x=>x.ready||shrink(x)));
+ if(files.reduce((n,x)=>n+x.size,0)>9.5e6){btn.disabled=false;ok.textContent='Je foto\'s zijn samen te groot. Stuur er minder mee.';return}
+ f.querySelectorAll('.sendfile').forEach(x=>x.remove());
+ try{files.forEach((x,i)=>{const dt=new DataTransfer();dt.items.add(x);const h=document.createElement('input');h.type='file';h.name='Foto '+(i+1);h.className='sendfile';h.hidden=true;h.files=dt.files;f.append(h)})}catch(_){}
+ f.submit();
 });
+addEventListener('pageshow',()=>{btn.disabled=false;ok.style.display='none'});
 }
 </script>
 </body>
