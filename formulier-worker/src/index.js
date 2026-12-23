@@ -7,7 +7,7 @@ import { DurableObject } from 'cloudflare:workers';
 const SITES = {
   hofmans: { origins: ['https://elektricien-hofmans.com', 'https://www.elektricien-hofmans.com'], to: 'info@elektricien-hofmans.com', name: 'Elektricien Hofmans website' },
   laadlab: { origins: ['https://laadlab.com', 'https://www.laadlab.com'], to: 'info@laadlab.com', name: 'LaadLab website' },
-  thuisbatterij: { origins: ['https://thuisbatterijeninstalleren.nl', 'https://www.thuisbatterijeninstalleren.nl'], to: 'info@laadlab.com', name: 'Thuisbatterij website' },
+  thuisbatterij: { origins: ['https://thuisbatterijeninstalleren.nl', 'https://www.thuisbatterijeninstalleren.nl', 'https://thuisbatterijeninstalleren.com', 'https://www.thuisbatterijeninstalleren.com'], to: 'info@laadlab.com', name: 'Thuisbatterij website' },
   denzi: { origins: ['https://denzienergy.com', 'https://www.denzienergy.com'], to: 'info@denzienergy.com', name: 'Denzi Energy website' },
 };
 const MAX_FILES = 10, MAX_TOTAL = 10e6, MAX_PER_IP_HOUR = 6, KEEP_DAYS = 14, CHUNK = 1.5e6;
@@ -62,7 +62,7 @@ export default {
       const f = files[i], ext = (f.name.match(/\.(\w{2,5})$/) || [, 'jpg'])[1].toLowerCase();
       const name = `Foto ${i + 1}.${ext}`;
       await store.putFile(id + '/' + (i + 1), await f.arrayBuffer(), f.type || 'image/jpeg', KEEP_DAYS);
-      atts.push({ filename: name, path: `${base}/f/${id}/${i + 1}/${encodeURIComponent(name)}` });
+      atts.push({ filename: name, path: `${base}/f/${id}/${i + 1}/${encodeURIComponent(name)}`, content_type: f.type || 'image/jpeg' });
     }
 
     const naam = (fd.get('Naam') || fd.get('Contactpersoon') || '').trim();
