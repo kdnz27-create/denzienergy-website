@@ -10,7 +10,7 @@ const SITES = {
   thuisbatterij: { origins: ['https://thuisbatterijeninstalleren.nl', 'https://www.thuisbatterijeninstalleren.nl', 'https://thuisbatterijeninstalleren.com', 'https://www.thuisbatterijeninstalleren.com'], to: 'info@laadlab.com', name: 'Thuisbatterij website' },
   denzi: { origins: ['https://denzienergy.com', 'https://www.denzienergy.com'], to: 'info@denzienergy.com', name: 'Denzi Energy website' },
 };
-const MAX_FILES = 10, MAX_TOTAL = 10e6, MAX_PER_IP_HOUR = 6, KEEP_DAYS = 14, CHUNK = 1.5e6;
+const MAX_FILES = 10, MAX_TOTAL = 10e6, MAX_PER_IP_HOUR = 3, MAX_PER_IP_DAY = 5, KEEP_DAYS = 14, CHUNK = 1.5e6;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const json = (body, status, origin) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...cors(origin) } });
@@ -53,7 +53,7 @@ export default {
     for (const f of files) if (!/^image\//.test(f.type) && !/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)) return json({ ok: false, error: 'type' }, 400, okOrigin);
 
     const ip = req.headers.get('cf-connecting-ip') || 'x';
-    if (!(await store.allow(ip, MAX_PER_IP_HOUR))) return json({ ok: false, error: 'limit' }, 429, okOrigin);
+    if (!(await store.allow(ip, MAX_PER_IP_HOUR, MAX_PER_IP_DAY))) return json({ ok: false, error: 'limit' }, 429, okOrigin);
 
     const id = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
     const base = env.PUBLIC_URL || url.origin;
@@ -104,11 +104,11 @@ export class FotoStore extends DurableObject {
     let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
     return { type: rows[0].type, data: out };
   }
-  async allow(ip, max) {
+  async allow(ip, perHour, perDay) {
     const now = Date.now();
-    this.sql.exec('DELETE FROM hit WHERE t < ?', now - 36e5);
-    const n = this.sql.exec('SELECT COUNT(*) AS c FROM hit WHERE ip = ?', ip).one().c;
-    if (n >= max) return false;
+    this.sql.exec('DELETE FROM hit WHERE t < ?', now - 864e5);
+    const n = q => this.sql.exec('SELECT COUNT(*) AS c FROM hit WHERE ip = ? AND t >= ?', ip, q).one().c;
+    if (n(now - 36e5) >= perHour || n(now - 864e5) >= perDay) return false;
     this.sql.exec('INSERT INTO hit VALUES (?, ?)', ip, now);
     return true;
   }
