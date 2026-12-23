@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Denzi Energy | Thuisbatterij, laadpaal en EMS slim afgestemd</title>
-<meta name="description" content="Denzi Energy zorgt voor de juiste configuratie van je installatie, zodat je niets laat liggen. Wij meten, adviseren en stellen meterkast, thuisbatterij, laadpaal en zonnepanelen in als één systeem, met een energiecheck en meetrapport vooraf. Actief in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere.">
+<meta name="description" content="Denzi Energy zorgt voor de juiste configuratie van je installatie, zodat je niets laat liggen. Wij meten, adviseren en stellen meterkast, thuisbatterij, laadpaal en zonnepanelen in als één systeem, met een meting aan huis en meetrapport vooraf. Actief in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d1f22'/%3E%3Cpath d='M22 12H42V18H35V46H42V52H22V46H29V18H22Z' fill='%234a6f96'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
@@ -126,6 +126,8 @@ footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,
 footer h3{color:#fff;font-size:17px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .legal{border-top:1px solid #30343a;margin-top:34px;padding-top:16px;font-size:14px;color:#9aa2ac}
+/* Eigen stijl van deze site */
+@media(max-width:480px){header .wrap{gap:12px}header .btn{padding:0 12px;font-size:15px;white-space:nowrap}.logo .wm{font-size:21px}}
 </style>
 </head>
 <body>
@@ -136,12 +138,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
  <div class="wrap">
   <a class="logo" href="#top" aria-label="Denzi Energy, naar boven"><span class="wm">DENZ<svg viewBox="0 0 58 150" aria-hidden="true"><path d="M0 0H58V16H39V134H58V150H0V134H19V16H0Z" fill="#4a6f96"/></svg><i></i>ENERGY</span></a>
   <nav aria-label="Hoofdmenu">
-   <a href="#energiecheck">Energiecheck</a>
+   <a href="#energiecheck">Meting aan huis</a>
    <a href="#diensten">Diensten</a>
    <a href="#werkgebied">Werkgebied</a>
    <a href="#over">Over ons</a>
   </nav>
-  <a class="btn" href="#voorcheck">Gratis voorcheck</a>
+  <a class="btn" href="#voorcheck">Gratis energiescan</a>
  </div>
 </header>
 
@@ -154,8 +156,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    <p class="lead" style="color:var(--ink);font-size:19px;font-weight:500">Wij meten, adviseren en stellen alles in, van meterkast tot thuisbatterij, laadpaal en zonnepanelen, zodat alles samenwerkt als één systeem.</p>
    <p class="lead">Heb je alles al, maar werkt het niet optimaal? Dan controleren we je hele installatie en stellen we alles opnieuw goed af.</p>
    <div class="cta">
-    <a class="btn" href="#voorcheck">Start gratis voorcheck</a>
-    <a class="btn alt" href="#energiecheck">Hoe werkt de energiecheck?</a>
+    <a class="btn" href="#voorcheck">Start gratis energiescan</a>
+    <a class="btn alt" href="#energiecheck">Hoe werkt de meting aan huis?</a>
    </div>
    <ul class="ticks"><li>Elektrotechnisch specialist</li><li>Eén aanspreekpunt van check tot oplevering</li><li>Rapport dat je mag houden</li><li>Alles uit één hand</li></ul>
   </div>
@@ -202,7 +204,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 
 <section class="band dk" id="energiecheck">
  <div class="wrap">
-  <div class="kick">De energiecheck</div>
+  <div class="kick">De meting aan huis</div>
   <h2>Weet waar je staat, voordat je iets koopt</h2>
   <p class="lead">Een gratis adviesgesprek is meestal een verkoopgesprek. Wij meten, en jij houdt het rapport, ook als je kiest voor een ander.</p>
   <div class="steps" id="steps"></div>
@@ -212,7 +214,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <div class="big">€ 149 <small>incl. btw</small></div>
     <div class="ok">Volledig verrekend bij een opdracht binnen 3 maanden</div>
    </div>
-   <a class="btn" href="#voorcheck">Start gratis voorcheck</a>
+   <a class="btn" href="#voorcheck">Start gratis energiescan</a>
   </div>
   <h3 style="margin-top:34px">Wat we controleren</h3>
   <ul class="chipz" id="checks"></ul>
@@ -248,11 +250,11 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
  <div class="wrap split">
   <div>
    <h2>Werkgebied</h2>
-   <p class="lead">We werken in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere. Twijfel je of je in ons gebied woont? Stuur gewoon je voorcheck in.</p>
+   <p class="lead">We werken in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere. Twijfel je of je in ons gebied woont? Vraag gewoon een energiescan aan.</p>
    <ul class="areas"><li>Amsterdam</li><li>Haarlem</li><li>Almere</li><li>Utrecht</li><li>Den Haag</li><li>Rotterdam</li><li>Breda</li><li>Eindhoven</li></ul>
   </div>
   <form id="voorcheck" novalidate>
-   <h2>Gratis voorcheck aanvragen</h2>
+   <h2>Gratis energiescan aanvragen</h2>
    <p class="small">Binnen 3 werkdagen hoor je van ons of een meting aan huis zinvol is.</p>
    <div class="row">
     <label for="naam">Naam<input id="naam" name="naam" autocomplete="name" required></label>
@@ -266,7 +268,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    </fieldset>
    <label for="foto">Foto's van je meterkast (open en dicht)<input id="foto" name="foto" type="file" accept="image/*" multiple></label>
    <label for="msg">Wat wil je oplossen?<textarea id="msg" name="msg" rows="4" placeholder="Bijvoorbeeld: mijn auto laadt traag en de groep slaat af"></textarea></label>
-   <button class="btn" type="submit" style="justify-self:start">Verstuur voorcheck</button>
+   <button class="btn" type="submit" style="justify-self:start">Verstuur aanvraag</button>
    <div id="ok" role="status"></div>
    <p class="small">We gebruiken je gegevens en foto's alleen om je aanvraag te beoordelen.</p>
   </form>
@@ -302,13 +304,13 @@ document.getElementById('pains').innerHTML=[
  ['Geen zwaardere aansluiting mogelijk','Netcongestie in je wijk? Met slim sturen past er vaak meer binnen je huidige aansluiting dan je denkt.']
 ].map(card).join('');
 document.getElementById('steps').innerHTML=[
- ['Gratis voorcheck','Stuur foto\'s van je meterkast en installatie. Wij beoordelen ze en laten weten of een bezoek zin heeft.'],
+ ['Gratis energiescan','Stuur foto\'s van je meterkast en installatie. Wij beoordelen ze en laten weten of een bezoek zin heeft.'],
  ['Meting aan huis','We meten de meterkast, de faseverdeling, de aansluiting en alle apparaten door. Reken op 60 tot 90 minuten.'],
  ['Rapport binnen 72 uur','Met foto\'s, een stoplicht voor veiligheid, toekomst en optimalisatie, en drie opties met prijzen.']
 ].map(([t,d],i)=>`<div class="step"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 document.getElementById('checks').innerHTML=['Meterkast en groepen','Faseverdeling','Aardlek en isolatie','Aansluiting en netcongestie','Omvormer en batterij','Laadpaal en loadbalancer','Warmtepomp','EMS-instellingen','Energiecontract'].map(c=>`<li>${c}</li>`).join('');
 document.getElementById('svc').innerHTML=[
- ['Energiecheck','Een meting aan huis van je meterkast, fases, aansluiting en apparaten, met een rapport dat je mag houden.'],
+ ['Meting aan huis','Een controle van je meterkast, fases, aansluiting en apparaten, met een rapport dat je mag houden.'],
  ['Advies en ontwerp','Welke batterij, laadpaal en meterkast passen bij jouw huis en verbruik? Wij ontwerpen het systeem als geheel.'],
  ['EMS-configuratie','We stellen het energiemanagementsysteem in dat batterij, laadpaal en warmtepomp stuurt op zonnestroom en energieprijzen, ook bij bidirectioneel laden.'],
  ['Faseverdeling en loadbalancing','We verdelen de belasting over de fases en stellen de loadbalancer in, zodat je auto sneller laadt.'],
