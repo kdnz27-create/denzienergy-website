@@ -348,7 +348,7 @@ const busy=ok=>{clearTimeout(ok._t);const say=t=>ok.innerHTML='<span class="spin
  say(SEND_URL?'Je aanvraag wordt verstuurd...':'Je aanvraag wordt verstuurd. Dit kan tot 30 seconden duren. Sluit deze pagina niet.');
  ok._t=setTimeout(()=>ok.querySelector('.spin')&&say('Nog even geduld, je aanvraag en foto\'s worden nog verstuurd. Je ziet zo een bevestiging.'),12000)};
 // Verzendroute: leeg = FormSubmit (oud, traag). Gevuld = eigen verzender via Cloudflare en Resend.
-const SEND_URL='',SITE='denzi';
+const SEND_URL='https://formulier.k-dnz27.workers.dev/send',SITE='denzi';
 const send=(f,files,ok,btn)=>{clearTimeout(ok._t);
  const fd=new FormData(f);[...fd.keys()].filter(k=>/^Foto \d+$/.test(k)).forEach(k=>fd.delete(k));
  files.forEach((x,i)=>fd.append('Foto '+(i+1),x,x.name));fd.set('_site',SITE);
