@@ -127,11 +127,7 @@ footer h3{color:#fff;font-size:17px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .legal{border-top:1px solid #30343a;margin-top:34px;padding-top:16px;font-size:14px;color:#9aa2ac}
 /* Eigen stijl van deze site */
-.btn,input,textarea,.chips label,#ok{border-radius:3px}
-.phase,.card,.step,.price,.scope>div,form,.chipz li,.areas li{border-radius:4px}
-.hero{background:var(--bg);border-bottom:1px solid var(--line)}
-.card{border-width:2px 0 0;border-color:var(--steel);background:transparent;padding:20px 0 0}
-@media(max-width:480px){header .wrap{gap:12px}header .btn{padding:0 14px;font-size:15px;white-space:nowrap}.wm{font-size:22px}}
+@media(max-width:480px){header .wrap{gap:12px}header .btn{padding:0 12px;font-size:15px;white-space:nowrap}.logo .wm{font-size:21px}}
 </style>
 </head>
 <body>
@@ -147,7 +143,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    <a href="#werkgebied">Werkgebied</a>
    <a href="#over">Over ons</a>
   </nav>
-  <a class="btn" href="#voorcheck">Gratis voorcheck</a>
+  <a class="btn" href="#voorcheck">Gratis energiescan</a>
  </div>
 </header>
 
@@ -160,7 +156,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    <p class="lead" style="color:var(--ink);font-size:19px;font-weight:500">Wij meten, adviseren en stellen alles in, van meterkast tot thuisbatterij, laadpaal en zonnepanelen, zodat alles samenwerkt als één systeem.</p>
    <p class="lead">Heb je alles al, maar werkt het niet optimaal? Dan controleren we je hele installatie en stellen we alles opnieuw goed af.</p>
    <div class="cta">
-    <a class="btn" href="#voorcheck">Start gratis voorcheck</a>
+    <a class="btn" href="#voorcheck">Start gratis energiescan</a>
     <a class="btn alt" href="#energiecheck">Hoe werkt de energiecheck?</a>
    </div>
    <ul class="ticks"><li>Elektrotechnisch specialist</li><li>Eén aanspreekpunt van check tot oplevering</li><li>Rapport dat je mag houden</li><li>Alles uit één hand</li></ul>
@@ -218,7 +214,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <div class="big">€ 149 <small>incl. btw</small></div>
     <div class="ok">Volledig verrekend bij een opdracht binnen 3 maanden</div>
    </div>
-   <a class="btn" href="#voorcheck">Start gratis voorcheck</a>
+   <a class="btn" href="#voorcheck">Start gratis energiescan</a>
   </div>
   <h3 style="margin-top:34px">Wat we controleren</h3>
   <ul class="chipz" id="checks"></ul>
@@ -254,11 +250,11 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
  <div class="wrap split">
   <div>
    <h2>Werkgebied</h2>
-   <p class="lead">We werken in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere. Twijfel je of je in ons gebied woont? Stuur gewoon je voorcheck in.</p>
+   <p class="lead">We werken in Noord-Holland, Zuid-Holland, Utrecht, Noord-Brabant en Almere. Twijfel je of je in ons gebied woont? Vraag gewoon een energiescan aan.</p>
    <ul class="areas"><li>Amsterdam</li><li>Haarlem</li><li>Almere</li><li>Utrecht</li><li>Den Haag</li><li>Rotterdam</li><li>Breda</li><li>Eindhoven</li></ul>
   </div>
   <form id="voorcheck" novalidate>
-   <h2>Gratis voorcheck aanvragen</h2>
+   <h2>Gratis energiescan aanvragen</h2>
    <p class="small">Binnen 3 werkdagen hoor je van ons of een meting aan huis zinvol is.</p>
    <div class="row">
     <label for="naam">Naam<input id="naam" name="naam" autocomplete="name" required></label>
@@ -272,7 +268,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
    </fieldset>
    <label for="foto">Foto's van je meterkast (open en dicht)<input id="foto" name="foto" type="file" accept="image/*" multiple></label>
    <label for="msg">Wat wil je oplossen?<textarea id="msg" name="msg" rows="4" placeholder="Bijvoorbeeld: mijn auto laadt traag en de groep slaat af"></textarea></label>
-   <button class="btn" type="submit" style="justify-self:start">Verstuur voorcheck</button>
+   <button class="btn" type="submit" style="justify-self:start">Verstuur aanvraag</button>
    <div id="ok" role="status"></div>
    <p class="small">We gebruiken je gegevens en foto's alleen om je aanvraag te beoordelen.</p>
   </form>
@@ -308,7 +304,7 @@ document.getElementById('pains').innerHTML=[
  ['Geen zwaardere aansluiting mogelijk','Netcongestie in je wijk? Met slim sturen past er vaak meer binnen je huidige aansluiting dan je denkt.']
 ].map(card).join('');
 document.getElementById('steps').innerHTML=[
- ['Gratis voorcheck','Stuur foto\'s van je meterkast en installatie. Wij beoordelen ze en laten weten of een bezoek zin heeft.'],
+ ['Gratis energiescan','Stuur foto\'s van je meterkast en installatie. Wij beoordelen ze en laten weten of een bezoek zin heeft.'],
  ['Meting aan huis','We meten de meterkast, de faseverdeling, de aansluiting en alle apparaten door. Reken op 60 tot 90 minuten.'],
  ['Rapport binnen 72 uur','Met foto\'s, een stoplicht voor veiligheid, toekomst en optimalisatie, en drie opties met prijzen.']
 ].map(([t,d],i)=>`<div class="step"><b>${i+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
