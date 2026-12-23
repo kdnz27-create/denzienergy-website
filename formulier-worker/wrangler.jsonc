@@ -1,6 +1,7 @@
 {
   // Verzendt de websiteformulieren van Hofmans, LaadLab, Denzi Energy en de thuisbatterij-site via Resend.
   "name": "formulier",
+  "account_id": "8350be9cf988b52eb2288279a814676b",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
