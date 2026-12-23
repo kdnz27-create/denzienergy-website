@@ -1,0 +1,14 @@
+{
+  // Verzendt de websiteformulieren van Hofmans, LaadLab, Denzi Energy en de thuisbatterij-site via Resend.
+  "name": "formulier",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "FotoStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FotoStore"] }],
+  "vars": {
+    // Afzender: dit domein moet in Resend geverifieerd zijn.
+    "FROM_DOMAIN": "denzienergy.com",
+    "RESEND_URL": "https://api.resend.com/emails"
+  }
+}
