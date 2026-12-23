@@ -343,8 +343,23 @@ document.getElementById('have').innerHTML=['Zonnepanelen','Thuisbatterij','Laadp
 const f=document.getElementById('voorcheck'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]'),inp=document.getElementById('foto'),th=document.getElementById('thumbs');
 if(location.protocol.startsWith('http')&&!/claude|localhost|127\./.test(location.hostname))document.getElementById('next').value=location.origin+'/bedankt.html';
 const busy=ok=>{clearTimeout(ok._t);const say=t=>ok.innerHTML='<span class="spin"></span>'+t;
- say('Je aanvraag wordt verstuurd. Dit kan tot 30 seconden duren. Sluit deze pagina niet.');
+ say(SEND_URL?'Je aanvraag wordt verstuurd...':'Je aanvraag wordt verstuurd. Dit kan tot 30 seconden duren. Sluit deze pagina niet.');
  ok._t=setTimeout(()=>ok.querySelector('.spin')&&say('Nog even geduld, je aanvraag en foto\'s worden nog verstuurd. Je ziet zo een bevestiging.'),12000)};
+// Verzendroute: leeg = FormSubmit (oud, traag). Gevuld = eigen verzender via Cloudflare en Resend.
+const SEND_URL='',SITE='denzi';
+const send=(f,files,ok,btn)=>{clearTimeout(ok._t);
+ const fd=new FormData(f);[...fd.keys()].filter(k=>/^Foto \d+$/.test(k)).forEach(k=>fd.delete(k));
+ files.forEach((x,i)=>fd.append('Foto '+(i+1),x,x.name));fd.set('_site',SITE);
+ const mail=f.action.split('/').pop(),fail=t=>{btn.disabled=false;ok.innerHTML='';ok.append(t+' ');const a=document.createElement('a');a.href='mailto:'+mail;a.textContent=mail;a.style.color='#fff';ok.append(a)};
+ const x=new XMLHttpRequest();x.open('POST',SEND_URL);x.timeout=90000;
+ x.upload.onprogress=e=>{if(files.length&&e.lengthComputable&&e.loaded<e.total)ok.innerHTML='<span class="spin"></span>Je foto\'s worden verstuurd: '+Math.round(e.loaded/e.total*100)+'%'};
+ x.upload.onload=()=>{ok.innerHTML='<span class="spin"></span>Bijna klaar, je aanvraag wordt afgerond...'};
+ x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(_){}
+  if(r.ok){location.href=new URL(f.querySelector('[name=_next]').value).pathname;return}
+  if(x.status>=500||!x.status){busy(ok);f.submit();return} // verzender kapot: val terug op FormSubmit
+  fail(r.error==='limit'?'Je hebt net al een paar aanvragen verstuurd. Probeer het over een uur opnieuw, of mail ons op':r.error==='size'?'Je foto\'s zijn samen te groot. Stuur er minder mee, of mail ze naar':'Versturen is niet gelukt. Controleer je gegevens en probeer het opnieuw, of mail ons op')};
+ x.onerror=x.ontimeout=()=>{busy(ok);f.submit()};
+ x.send(fd)};
 const shrink=x=>new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/.test(x.type)||x.size<250e3)return res(x);const u=URL.createObjectURL(x),im=new Image();
  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
   c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.72)};
@@ -364,6 +379,7 @@ f.addEventListener('submit',async e=>{
  if(files.reduce((n,x)=>n+x.size,0)>9.5e6){btn.disabled=false;ok.textContent='Je foto\'s zijn samen te groot. Stuur er minder mee.';return}
  f.querySelectorAll('.sendfile').forEach(x=>x.remove());
  try{files.forEach((x,i)=>{const dt=new DataTransfer();dt.items.add(x);const h=document.createElement('input');h.type='file';h.name='Foto '+(i+1);h.className='sendfile';h.hidden=true;h.files=dt.files;f.append(h)})}catch(_){}
+ if(SEND_URL)return send(f,files,ok,btn);
  f.submit();
 });
 addEventListener('pageshow',()=>{btn.disabled=false;ok.style.display='none'});
